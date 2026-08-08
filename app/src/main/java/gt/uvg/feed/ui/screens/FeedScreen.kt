@@ -1,0 +1,29 @@
+package gt.uvg.feed.ui.screens
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import gt.uvg.feed.data.ArticleRepository
+import gt.uvg.feed.ui.components.FeedHeader
+import gt.uvg.feed.ui.components.MediumArticle
+
+@Preview(showSystemUi = true)
+@Composable
+fun FeedScreen(
+    modifier: Modifier = Modifier
+) {
+    val articles = ArticleRepository.getList()
+
+    Column(
+        modifier = modifier
+    ) {
+        FeedHeader()
+
+        articles.forEachIndexed { index, article ->
+            MediumArticle(
+                article
+            )
+        }
+    }
+}
