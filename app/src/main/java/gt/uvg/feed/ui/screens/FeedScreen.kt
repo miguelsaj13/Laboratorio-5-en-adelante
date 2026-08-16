@@ -20,6 +20,8 @@ fun FeedScreen(
 
     Column(
         modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
     ) {
         FeedHeader()
 
