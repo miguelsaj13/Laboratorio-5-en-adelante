@@ -35,7 +35,8 @@ fun MediumArticle(
     }
 
     Row(
-        modifier = modifier.padding(
+        modifier = modifier.fillMaxWidth()
+            .padding(
             horizontal = 16.dp,
             vertical = 12.dp
         )

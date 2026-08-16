@@ -11,7 +11,6 @@ import gt.uvg.feed.data.ArticleRepository
 import gt.uvg.feed.ui.components.FeedHeader
 import gt.uvg.feed.ui.components.MediumArticle
 
-@Preview(showSystemUi = true)
 @Composable
 fun FeedScreen(
     modifier: Modifier = Modifier
