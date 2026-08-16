@@ -32,3 +32,12 @@ fun FeedScreen(
         }
     }
 }
+
+@Preview(
+    showBackground = true,
+    showSystemUi = true
+)
+@Composable
+fun FeedScreenPreview() {
+    FeedScreen()
+}
