@@ -27,7 +27,7 @@ fun FeedScreen(
 
         articles.forEach { article ->
             MediumArticle(
-                article
+                article = article
             )
         }
     }
