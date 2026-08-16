@@ -25,7 +25,7 @@ fun FeedScreen(
     ) {
         FeedHeader()
 
-        articles.forEachIndexed { index, article ->
+        articles.forEach { article ->
             MediumArticle(
                 article
             )
