@@ -1,5 +1,3 @@
-//Se utilizó ia para arreglar y lograr centrar ciertos componentes
-
 package gt.uvg.feed.ui.components
 
 import androidx.compose.foundation.background
@@ -83,7 +81,8 @@ fun FeedHeader(
         ) {
             Text(
                 text = "Para ti",
-                fontSize = 15.sp
+                fontSize = 15.sp,
+                color = Color.Black
             )
 
             Text(
