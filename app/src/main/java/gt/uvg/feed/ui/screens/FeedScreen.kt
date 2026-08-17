@@ -44,8 +44,7 @@ fun FeedScreen(
         mutableStateOf("Para ti")
     }
 
-    var applauseCount by rememberSaveable {
-        mutableIntStateOf(0)
+    var applauseCount = 0
     }
 
     // Lista derivada, sin mutableState, del estado actual.
