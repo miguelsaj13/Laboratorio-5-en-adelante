@@ -5,5 +5,7 @@ data class Article(
     val resume: String,
     val date: String,
     val title: String,
-    val readTime: Int
+    val readTime: Int,
+    val isAuthorFollowed: Boolean = false,
+    val isFeatured: Boolean = false
 )
