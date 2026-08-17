@@ -40,6 +40,10 @@ fun FeedScreen(
         mutableStateOf(false)
     }
 
+    var selectedTab by rememberSaveable {
+        mutableStateOf("Para ti")
+    }
+
     var applauseCount by rememberSaveable {
         mutableIntStateOf(0)
     }
@@ -60,9 +64,15 @@ fun FeedScreen(
         val matchesShortRead =
             !showShortReadsOnly || article.readTime <= 5
 
+        val matchesTab = when (selectedTab) {
+            "Siguiendo" -> article.isAuthorFollowed
+            "Destacados" -> article.isFeatured
+            else -> true
+        }
 
         matchesSearch &&
-                matchesShortRead
+                matchesShortRead &&
+                matchesTab
     }
 
     val resultCount = filteredArticles.size
@@ -73,7 +83,12 @@ fun FeedScreen(
             .verticalScroll(rememberScrollState())
     ) {
 
-        FeedHeader()
+        FeedHeader(
+            selectedTab = selectedTab,
+            onTabSelected = { newTab ->
+                selectedTab = newTab
+            }
+        )
 
         OutlinedTextField(
             value = searchQuery,
@@ -142,6 +157,7 @@ fun FeedScreen(
             }
         }
 
+        // Resultados
         if (filteredArticles.isEmpty()) {
 
             Column(
